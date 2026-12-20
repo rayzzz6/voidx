@@ -43,7 +43,7 @@
     <string name="launcher_version_debug_warning">Anda sedang menggunakan versi uji coba %s! Versi ini mungkin tidak stabil dan ditujukan terutama untuk pengetesan fitur dan akses awal. Versi ini tidak disarankan untuk penggunaan jangka panjang. Jika Anda mengalami masalah selama pengujian, harap laporkan melalui GitHub dan kami akan segera mengatasinya.</string>
     <string name="launcher_version_debug_warning_cant_close">Peringatan ini Tidak bisa diabaikan</string>
     <string name="theme_color_dynamic">Dinamis (Android 12+)</string>
-    <string name="theme_color_embermire">Embermire</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="generic_all">Semua</string>
     <string name="generic_file_name">Nama File: %s</string>
     <string name="generic_file_size">Ukuran File: %s</string>

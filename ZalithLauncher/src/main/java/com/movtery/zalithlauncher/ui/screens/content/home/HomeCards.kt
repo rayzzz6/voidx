@@ -97,6 +97,7 @@ object HomeCards {
 
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
+        add(unofficialCard())
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
         }
@@ -128,6 +129,30 @@ object HomeCards {
                         .align(Alignment.End),
                     text = stringResource(R.string.launcher_version_debug_warning_cant_close),
                     style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+    }
+
+    /**
+     * VoidX: required by the upstream license terms (GPLv3 section 7), always shown.
+     */
+    private fun unofficialCard() = SystemCard(id = "system_unofficial_notice") {
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.voidx_unofficial_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.voidx_unofficial_body),
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
         }

@@ -76,7 +76,7 @@
     <string name="launcher_version_debug_warning_cant_close">此警告無法關閉</string>
     <!--  主題  -->
     <string name="theme_color_dynamic">動態 (Android 12+)</string>
-    <string name="theme_color_embermire">釉燼</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">絨玫</string>
     <string name="theme_color_mistwave">霧瀾</string>
     <string name="theme_color_glacier">冰川</string>

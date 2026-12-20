@@ -624,7 +624,7 @@ fun ZalithLauncherTheme(
             }
 
             darkTheme -> when (colorTheme) {
-                ColorThemeType.EMBERMIRE -> embermireDark
+                ColorThemeType.EMBERMIRE -> voidxDark
                 ColorThemeType.VELVET_ROSE -> velvetRoseDark
                 ColorThemeType.MISTWAVE -> mistwaveDark
                 ColorThemeType.GLACIER -> glacierDark
@@ -635,11 +635,11 @@ fun ZalithLauncherTheme(
                     color = customColor,
                     style = customPaletteStyle
                 )
-                else -> embermireDark
+                else -> voidxDark
             }
 
             else -> when (colorTheme) {
-                ColorThemeType.EMBERMIRE -> embermireLight
+                ColorThemeType.EMBERMIRE -> voidxLight
                 ColorThemeType.VELVET_ROSE -> velvetRoseLight
                 ColorThemeType.MISTWAVE -> mistwaveLight
                 ColorThemeType.GLACIER -> glacierLight
@@ -650,7 +650,7 @@ fun ZalithLauncherTheme(
                     color = customColor,
                     style = customPaletteStyle
                 )
-                else -> embermireLight
+                else -> voidxLight
             }
         }
     }

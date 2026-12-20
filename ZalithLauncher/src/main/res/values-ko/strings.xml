@@ -78,7 +78,7 @@
     <string name="launcher_version_debug_warning">현재 %s 테스트 버전을 사용 중입니다! 이 버전은 불안정할 수 있으며, 주로 기능 테스트와 얼리 액세스를 목적으로 제작되었습니다. 장기간 사용은 권장하지 않습니다! 테스트 중 문제가 발생하면 GitHub를 통해 제보해 주시면 최대한 빨리 해결하겠습니다.</string>
     <string name="launcher_version_debug_warning_cant_close">이 경고는 닫을 수 없습니다</string>
     <string name="theme_color_dynamic">다이내믹 테마 (Android 12+)</string>
-    <string name="theme_color_embermire">엠버마이어</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">벨벳 로즈</string>
     <string name="theme_color_mistwave">미스트웨이브</string>
     <string name="theme_color_glacier">글레이셔</string>

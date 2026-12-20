@@ -78,7 +78,7 @@
     <string name="launcher_version_debug_warning">ขณะนี้คุณกำลังใช้รุ่น %s แบบทดลองที่กำลังพัฒนาอยู่ เหมาะสำหรับการทดสอบฟีเจอร์และการทดลองใช้ก่อนออกจริง คุณไม่ควรใช้ระยะยาว หากพบเจอปัญหา กรุณารายงานปัญหาที่ GitHub และจะแก้ไขให้เร็วที่สุด</string>
     <string name="launcher_version_debug_warning_cant_close">คำเตือนนี้ไม่สามารถไม่สนใจได้</string>
     <string name="theme_color_dynamic">ไดนามิค (ต้องใช้แอนดรอยด์ 12 ขึ้นไป)</string>
-    <string name="theme_color_embermire">ถ่าน</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">กำมะหยี่โรส</string>
     <string name="theme_color_mistwave">คลื่นหมอก</string>
     <string name="theme_color_glacier">กลาเซียร์</string>

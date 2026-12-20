@@ -45,7 +45,7 @@
     <string name="launcher_version_debug_warning_cant_close">Это предупреждение нельзя закрыть</string>
     <!-- Themes -->
     <string name="theme_color_dynamic">Динамическая (Android 12+)</string>
-    <string name="theme_color_embermire">Эмбермайр</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">Бархатная роза</string>
     <string name="theme_color_mistwave">Туманная волна</string>
     <string name="theme_color_glacier">Ледник</string>

@@ -70,7 +70,7 @@
     <string name="launcher_version_debug_warning">Gumagamit ka ng pansubok na bersyon ng %s! Maaaring hindi matatag ang bersyon na ito at pangunahing inilaan para sa pagsubok ng tampok at maagang pag-access. Hindi ito inirerekomenda para sa pangmatagalang paggamit! Kung maka-engkwentro ka ng anumang mga isyu sa panahon ng pagsubok, mangyaring iulat ang mga ito sa amin sa pamamagitan ng GitHub at tutugunan namin ang mga ito sa lalong madaling panahon.</string>
     <string name="launcher_version_debug_warning_cant_close">Hindi maaaring balewalain ang babalang ito</string>
     <string name="theme_color_dynamic">Dynamic (Android 12+)</string>
-    <string name="theme_color_embermire">Embermire</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">Velvet Rose</string>
     <string name="theme_color_mistwave">Mistwave</string>
     <string name="theme_color_glacier">Glacier</string>

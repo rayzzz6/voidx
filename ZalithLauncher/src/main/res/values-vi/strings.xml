@@ -53,7 +53,7 @@
     <string name="launcher_version_debug_warning">Bạn đang xài bản %s thử nghiệm đấy! Nó không ổn định lắm đâu, chỉ để ngắm nghía với test thôi, đừng xài lâu dài nhé. Nếu thấy lỗi, vô GitHub báo bọn mình xử lý.</string>
     <string name="launcher_version_debug_warning_cant_close">Cảnh báo này cố định, không tắt được</string>
     <string name="theme_color_dynamic">Màu Monet (Android 12+)</string>
-    <string name="theme_color_embermire">Rận Ender</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">Xám hồng</string>
     <string name="theme_color_mistwave">Xanh sương mù</string>
     <string name="theme_color_glacier">Băng tuyết</string>

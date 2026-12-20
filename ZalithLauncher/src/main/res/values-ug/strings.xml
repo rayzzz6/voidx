@@ -78,7 +78,7 @@
     <string name="launcher_version_debug_warning">سىز سىناق نۇسخىسىدىكى%s نى ئىشلىتىۋاتىسىز ! بۇ نۇسخا مۇقىم بولماسلىقى مۇمكىن، ئاساسلىقى ئىقتىدار سىنىقى، يېڭىلىقنى سىناش ئۈچۈن ئىشلىتىلىدۇ، بۇ نۇسخىنى ئۇزاق مۇددەت ئىشلىتىش تەۋسىيە قىلىنمايدۇ! ئەگەر سىز سىناق جەريانىدا ھەرقانداق مەسىلىنى بايقىسىڭىز، ئەگەر Github بىزگە ئىنكاس قىلىڭ، بىز تېزدىن بىر تەرەپ قىلىمىز.</string>
     <string name="launcher_version_debug_warning_cant_close">بۇ ئاگاھلاندۇرۇشنى تاقالغىلى بولمايدۇ</string>
     <string name="theme_color_dynamic">ھەرىكەتچان (Android 12+)</string>
-    <string name="theme_color_embermire">يۈجىن</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">روڭمېي</string>
     <string name="theme_color_mistwave">غۇلاڭ</string>
     <string name="theme_color_glacier">مۇزلۇق</string>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voidx_unofficial_title">Unofficial Modified Version</string>
+    <string name="voidx_unofficial_body">VoidX is an unofficial modified version of ZalithLauncher2 (GPLv3). It is not affiliated with or supported by the ZalithLauncher team, Mojang or Microsoft.</string>
+</resources>

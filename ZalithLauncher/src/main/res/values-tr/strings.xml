@@ -58,7 +58,7 @@
     <string name="launcher_version_debug_warning">%s\'nin test sürümünü kullanıyorsunuz! Bu sürüm kararsız olabilir ve öncelikli olarak özellik testi ve erken erişim amaçlıdır. Uzun süreli kullanım için önerilmez! Herhangi bir sorunla karşılaşırsanız, Lütfen bunları GitHub üzerinden bize bildirin, en kısa sürede yanıtlayalım.</string>
     <string name="launcher_version_debug_warning_cant_close">Bu uyarı kapatılamaz</string>
     <string name="theme_color_dynamic">Dinamik (Android 12+)</string>
-    <string name="theme_color_embermire">Embermire Rengi</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">Kadife Gül</string>
     <string name="theme_color_mistwave">Sis Dalgası</string>
     <string name="theme_color_glacier">Buzul</string>

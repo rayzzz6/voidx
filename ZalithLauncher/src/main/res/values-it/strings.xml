@@ -62,7 +62,7 @@
     <string name="launcher_version_debug_warning">Stai utilizzando una versione di test di %s! Questa versione potrebbe essere instabile ed è principalmente intesa per il test delle funzionalità e l\'accesso anticipato. Non è raccomandato per l\'utilizzo a lungo termine! Se incontri qualche problema durante il testing, per favore invia questi problemi via GitHub e noi li aggiusteremo il prima possibile.</string>
     <string name="launcher_version_debug_warning_cant_close">Questo avviso non può essere ignorato</string>
     <string name="theme_color_dynamic">Dinamico (Android 12+)</string>
-    <string name="theme_color_embermire">Embermire</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">Velvet Rose</string>
     <string name="theme_color_mistwave">Mistwave</string>
     <string name="theme_color_glacier">Glacier</string>

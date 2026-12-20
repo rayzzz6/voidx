@@ -92,7 +92,7 @@
     <string name="launcher_version_debug_warning_cant_close">这条警告无法被关闭</string>
     <!--  主题  -->
     <string name="theme_color_dynamic">动态 (Android 12+)</string>
-    <string name="theme_color_embermire">釉烬</string>
+    <string name="theme_color_embermire">VoidX Purple</string>
     <string name="theme_color_velvet_rose">绒玫</string>
     <string name="theme_color_mistwave">雾澜</string>
     <string name="theme_color_glacier">冰川</string>
