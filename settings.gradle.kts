@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "VoidX"
-include(":app", ":ui-glass")
+include(":app", ":ui-glass", ":core-network", ":core-game", ":feature-accounts")

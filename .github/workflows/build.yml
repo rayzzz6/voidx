@@ -17,7 +17,7 @@ jobs:
         with:
           gradle-version: 8.10.2
       - name: Build debug APK (signed with the debug key)
-        run: gradle assembleDebug --no-daemon
+        run: gradle testDebugUnitTest assembleDebug --no-daemon -PMS_CLIENT_ID="${{ secrets.MS_CLIENT_ID }}"
       - uses: actions/upload-artifact@v4
         with:
           name: VoidX-debug-apk
