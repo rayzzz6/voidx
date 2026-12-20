@@ -1,0 +1,3 @@
+VoidX Launcher is distributed under the GNU General Public License v3.0.
+Based on ZalithLauncher and PojavLauncher. Full GPLv3 text must be placed in LICENSE
+when the upstream submodule is added.
