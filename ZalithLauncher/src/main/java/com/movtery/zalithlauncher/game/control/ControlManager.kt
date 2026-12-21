@@ -83,6 +83,7 @@ object ControlManager {
             if (files.isEmpty()) {
                 unpackDefaultControl(context)
             }
+            com.movtery.zalithlauncher.setting.VoidXDefaults.installBedrockLayouts(context)
             refresh()
         }
     }

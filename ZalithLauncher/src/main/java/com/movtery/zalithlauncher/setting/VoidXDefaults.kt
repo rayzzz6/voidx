@@ -29,4 +29,22 @@ object VoidXDefaults {
             marker.writeText("1")
         }
     }
+
+    /**
+     * Installs the bundled Bedrock-style control layouts once, so they show up in the controls list.
+     */
+    fun installBedrockLayouts(context: Context) {
+        runCatching {
+            val dir = PathManager.DIR_CONTROL_LAYOUTS
+            val marker = File(dir.parentFile ?: return, ".voidx_bedrock_layouts")
+            if (marker.exists()) return
+            dir.mkdirs()
+            listOf("bedrock_classic", "bedrock_buttons").forEach { name ->
+                context.assets.open("voidx/layouts/$name.json").use { input ->
+                    File(dir, "voidx_$name.json").outputStream().use { output -> input.copyTo(output) }
+                }
+            }
+            marker.writeText("1")
+        }
+    }
 }
