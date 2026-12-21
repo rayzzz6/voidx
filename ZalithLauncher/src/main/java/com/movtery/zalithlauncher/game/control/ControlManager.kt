@@ -217,7 +217,8 @@ object ControlManager {
         try {
             inputStream.use { stream ->
                 val jsonString = stream.readString()
-                val layout = loadLayoutFromString(jsonString)
+                //VoidX: PojavLauncher-format layouts are converted on the fly
+                val layout = loadLayoutFromString(PojavLayoutConverter.convertOrNull(jsonString) ?: jsonString)
                 layout.saveToFile(file)
             }
             onFinished()

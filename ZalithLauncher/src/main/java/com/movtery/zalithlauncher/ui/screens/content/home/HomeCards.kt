@@ -98,9 +98,6 @@ object HomeCards {
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
         add(unofficialCard())
-        if (BuildConfig.DEBUG) {
-            add(debugWarningCard())
-        }
     }
 
     /**
@@ -143,16 +140,16 @@ object HomeCards {
             shape = MaterialTheme.shapes.extraLarge
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
                     text = stringResource(R.string.voidx_unofficial_title),
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.labelLarge
                 )
                 Text(
                     text = stringResource(R.string.voidx_unofficial_body),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.labelSmall
                 )
             }
         }

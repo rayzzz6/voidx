@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="voidx_unofficial_title">Unofficial Modified Version</string>
-    <string name="voidx_unofficial_body">VoidX is an unofficial modified version of ZalithLauncher2 (GPLv3). It is not affiliated with or supported by the ZalithLauncher team, Mojang or Microsoft.</string>
+    <string name="voidx_unofficial_title">Unofficial modified version</string>
+    <string name="voidx_unofficial_body">Not affiliated with Mojang or Microsoft. Credits and licenses are in Settings, About.</string>
     <string name="voidx_preset_potato_title">Potato</string>
     <string name="voidx_preset_potato_summary">For older or low-RAM phones. Lower resolution, smaller memory use. Estimated: smoothest on 3 GB devices.</string>
     <string name="voidx_preset_balanced_title">Balanced</string>
