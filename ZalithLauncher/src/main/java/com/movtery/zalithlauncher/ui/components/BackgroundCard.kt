@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -65,7 +66,7 @@ fun BackgroundCard(
     ),
     elevation: CardElevation = flatCardElevation(),
     blur: Int = LauncherSettings.backgroundBlur.state,
-    border: BorderStroke? = null,
+    border: BorderStroke? = voidxGlassBorder(),
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -98,7 +99,7 @@ fun BackgroundCard(
     ),
     elevation: CardElevation = flatCardElevation(),
     blur: Int = LauncherSettings.backgroundBlur.state,
-    border: BorderStroke? = null,
+    border: BorderStroke? = voidxGlassBorder(),
     onClick: () -> Unit,
     enabled: Boolean = true,
     content: @Composable @UiComposable ColumnScope.() -> Unit
@@ -153,3 +154,7 @@ fun CardTitleLayout(
         if (showDivider) HorizontalDivider(modifier = Modifier.fillMaxWidth())
     }
 }
+/** VoidX: a thin light edge on cards when the glass background is active. */
+@Composable
+private fun voidxGlassBorder(): BorderStroke? =
+    if (LocalBackgroundViewModel.current?.isValid == true) BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)) else null

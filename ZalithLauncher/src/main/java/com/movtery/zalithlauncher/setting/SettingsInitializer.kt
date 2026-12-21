@@ -49,6 +49,7 @@ fun loadAllSettings(context: Context, reloadAll: Boolean = false) {
     jvmArgs.splitPreservingQuotes().find { it.startsWith(LWJGL_LIB_NAME_ARG) }?.let { arg ->
         GameSettings.jvmArgs.save(jvmArgs.replace(arg, ""))
     }
+    VoidXDefaults.installDefaultBackground(context)
 }
 
 /**
