@@ -9,4 +9,13 @@
     <string name="voidx_preset_quality_title">Quality</string>
     <string name="voidx_preset_quality_summary">Full resolution and more memory. Estimated: for 8 GB devices, may run warm.</string>
     <string name="voidx_preset_applied">Applied: %1$d MB memory, %2$d%% resolution. Actual performance depends on your device.</string>
+    <string name="voidx_pack_title">Install performance pack</string>
+    <string name="voidx_pack_summary">Adds Sodium or Embeddium, Lithium, FerriteCore, ImmediatelyFast and Entity Culling from Modrinth where a build exists for this version. Gains vary by device.</string>
+    <string name="voidx_pack_hint">Needs Fabric, Quilt, Forge or NeoForge. Mods already in the mods folder are kept.</string>
+    <string name="voidx_pack_needs_loader">Install Fabric, Quilt, Forge or NeoForge for this version first. Vanilla and OptiFine are not supported.</string>
+    <string name="voidx_pack_running">Installing from Modrinth…</string>
+    <string name="voidx_pack_installed">%1$s: installed</string>
+    <string name="voidx_pack_present">%1$s: already installed</string>
+    <string name="voidx_pack_unavailable">%1$s: no build for this version</string>
+    <string name="voidx_pack_failed">%1$s: failed (%2$s)</string>
 </resources>

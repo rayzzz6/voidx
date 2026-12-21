@@ -148,6 +148,15 @@ fun VersionConfigScreen(
             isVisible = isVisible
         ) {
             AnimatedItem { ctx ->
+                PerformancePackCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx),
+                    version = version
+                )
+            }
+
+            AnimatedItem { ctx ->
                 VersionConfigs(
                     modifier = Modifier
                         .fillMaxWidth()
