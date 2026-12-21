@@ -29,7 +29,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -44,6 +47,8 @@ import com.movtery.zalithlauncher.game.plugin.natives.NativePluginManager
 import com.movtery.zalithlauncher.path.URL_CLOUD_NATIVE_LIB_PLUGINS
 import com.movtery.zalithlauncher.path.URL_GITHUB_NATIVE_LIB_PLUGINS
 import com.movtery.zalithlauncher.setting.GameSettings
+import com.movtery.zalithlauncher.setting.PerformancePreset
+import com.movtery.zalithlauncher.setting.PerformancePresets
 import com.movtery.zalithlauncher.setting.unit.floatRange
 import com.movtery.zalithlauncher.setting.unit.min
 import com.movtery.zalithlauncher.ui.base.BaseScreen
@@ -84,6 +89,50 @@ fun GameSettingsScreen(
                 .padding(all = 12.dp),
             isVisible = isVisible
         ) {
+            AnimatedItem { ctx ->
+                SettingsCardColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx)
+                ) {
+                    val context = LocalContext.current
+                    var appliedText by remember { mutableStateOf<String?>(null) }
+                    val presets = listOf(
+                        Triple(PerformancePreset.POTATO, R.string.voidx_preset_potato_title, R.string.voidx_preset_potato_summary),
+                        Triple(PerformancePreset.BALANCED, R.string.voidx_preset_balanced_title, R.string.voidx_preset_balanced_summary),
+                        Triple(PerformancePreset.QUALITY, R.string.voidx_preset_quality_title, R.string.voidx_preset_quality_summary)
+                    )
+                    presets.forEachIndexed { index, (preset, titleRes, summaryRes) ->
+                        val summary = stringResource(summaryRes)
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = when (index) {
+                                0 -> CardPosition.Top
+                                presets.lastIndex -> CardPosition.Bottom
+                                else -> CardPosition.Middle
+                            },
+                            title = stringResource(titleRes),
+                            summary = summary,
+                            onClick = {
+                                val heap = PerformancePresets.apply(context, preset)
+                                appliedText = context.getString(
+                                    R.string.voidx_preset_applied,
+                                    heap,
+                                    preset.resolutionPercent
+                                )
+                            }
+                        )
+                    }
+                    appliedText?.let {
+                        Text(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            text = it,
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                }
+            }
+
             AnimatedItem { ctx ->
                 SettingsCardColumn(
                     modifier = Modifier
