@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
 import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
@@ -59,7 +62,7 @@ private fun flatCardElevation() = CardDefaults.cardElevation(
 fun BackgroundCard(
     modifier: Modifier = Modifier,
     influencedByBackground: Boolean = true,
-    shape: Shape = CardDefaults.shape,
+    shape: Shape = RoundedCornerShape(28.dp),
     colors: CardColors = CardDefaults.cardColors(
         containerColor = cardColor(influencedByBackground),
         contentColor = onCardColor()
@@ -77,7 +80,7 @@ fun BackgroundCard(
         border = border,
     ) {
         Column(
-            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
+            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground).voidxGlassFill(),
             content = content
         )
     }
@@ -91,7 +94,7 @@ fun BackgroundCard(
 fun BackgroundCard(
     modifier: Modifier = Modifier,
     influencedByBackground: Boolean = true,
-    shape: Shape = CardDefaults.shape,
+    shape: Shape = RoundedCornerShape(28.dp),
     colors: CardColors = CardDefaults.cardColors(
         containerColor = cardColor(influencedByBackground),
         contentColor = onCardColor(),
@@ -114,7 +117,7 @@ fun BackgroundCard(
         enabled = enabled,
     ) {
         Column(
-            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
+            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground).voidxGlassFill(),
             content = content
         )
     }
@@ -154,7 +157,27 @@ fun CardTitleLayout(
         if (showDivider) HorizontalDivider(modifier = Modifier.fillMaxWidth())
     }
 }
-/** VoidX: a thin light edge on cards when the glass background is active. */
+/** VoidX: a light gradient edge on cards when the glass background is active. */
 @Composable
 private fun voidxGlassBorder(): BorderStroke? =
-    if (LocalBackgroundViewModel.current?.isValid == true) BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)) else null
+    if (LocalBackgroundViewModel.current?.isValid == true) {
+        BorderStroke(
+            1.dp,
+            Brush.linearGradient(
+                listOf(
+                    Color.White.copy(alpha = 0.55f),
+                    Color(0xFFC4B5FD).copy(alpha = 0.18f),
+                    Color.White.copy(alpha = 0.08f)
+                )
+            )
+        )
+    } else null
+
+/** VoidX: a soft white-to-clear sheen over glass cards. */
+@Composable
+private fun Modifier.voidxGlassFill(): Modifier =
+    if (LocalBackgroundViewModel.current?.isValid == true) {
+        this.background(
+            Brush.linearGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.03f)))
+        )
+    } else this

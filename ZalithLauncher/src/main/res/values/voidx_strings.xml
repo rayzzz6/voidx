@@ -20,4 +20,6 @@
     <string name="voidx_pack_failed">%1$s: failed (%2$s)</string>
     <string name="voidx_featured_server_title">Show VoidX community server</string>
     <string name="voidx_featured_server_summary">Adds the VoidX community server to the top of your in-game server list. Your other servers stay untouched.</string>
+    <string name="voidx_featured_label">FEATURED SERVER</string>
+    <string name="voidx_featured_copy">Copy IP</string>
 </resources>

@@ -30,6 +30,7 @@ object PojavLayoutConverter {
     private const val EDITOR_VERSION = 12
 
     private val keyNames: Map<Int, String> by lazy { buildKeyNames() }
+    private val androidKeyNames: Map<Int, String> by lazy { buildAndroidKeyNames() }
 
     /** Returns the converted layout JSON, or null when [json] is not a Pojav control file. */
     fun convertOrNull(json: String): String? {
@@ -39,6 +40,7 @@ object PojavLayoutConverter {
         val styleIds = LinkedHashMap<String, String>()
         val styles = JSONArray()
         val buttons = JSONArray()
+        val android = usesAndroidKeycodes(list)
         var skippedButtons = 0
         var unsupportedKeys = 0
 
@@ -55,7 +57,7 @@ object PojavLayoutConverter {
                 "width" to w, "height" to h,
                 "left" to 0.0, "top" to 0.0,
                 "right" to SCREEN_W - w, "bottom" to SCREEN_H - h,
-                "margin" to MARGIN, "preferred_scale" to 1.0
+                "margin" to MARGIN, "preferred_scale" to 100.0
             )
             val xDp = evaluate(b.optString("dynamicX", "0"), vars)
             val yDp = evaluate(b.optString("dynamicY", "0"), vars)
@@ -65,7 +67,7 @@ object PojavLayoutConverter {
             for (k in 0 until codes.length()) {
                 val code = codes.optInt(k, 0)
                 if (code == 0) continue
-                val event = toEvent(code)
+                val event = toEvent(code, android)
                 if (event == null) unsupportedKeys++ else events.put(event)
             }
             if (events.length() == 0) { skippedButtons++; continue }
@@ -126,7 +128,7 @@ object PojavLayoutConverter {
             append("Imported from a PojavLauncher-format layout (${buttons.length()} buttons).")
             val skipped = mutableListOf<String>()
             if (skippedButtons > 0) skipped += "$skippedButtons buttons without a usable action or hidden everywhere"
-            if (unsupportedKeys > 0) skipped += "$unsupportedKeys unsupported key actions"
+            if (unsupportedKeys > 0) skipped += "$unsupportedKeys actions with no equivalent (such as virtual mouse and GUI toggle)"
             if (joysticks > 0) skipped += "$joysticks joysticks"
             if (drawers > 0) skipped += "$drawers button drawers"
             if (skipped.isNotEmpty()) append(" Not converted: ${skipped.joinToString(", ")}.")
@@ -153,19 +155,36 @@ object PojavLayoutConverter {
             .toString()
     }
 
-    private fun toEvent(code: Int): JSONObject? {
+    /**
+     * Newer Pojav-family launchers (including Mojo) store Android key codes, older ones store GLFW
+     * codes. Pick the family from the codes that appear in the file.
+     */
+    private fun usesAndroidKeycodes(list: JSONArray): Boolean {
+        var glfwOnly = 0
+        for (i in 0 until list.length()) {
+            val codes = list.optJSONObject(i)?.optJSONArray("keycodes") ?: continue
+            for (k in 0 until codes.length()) {
+                val c = codes.optInt(k, 0)
+                if (c >= 256) return false
+                if (c == 65 || c in 77..90) glfwOnly++
+            }
+        }
+        return glfwOnly < 3
+    }
+
+    private fun toEvent(code: Int, android: Boolean): JSONObject? {
         if (code > 0) {
-            val name = keyNames[code] ?: return null
+            val name = (if (android) androidKeyNames else keyNames)[code] ?: return null
             return JSONObject().put("type", "key").put("key", name)
         }
         val launcher = when (code) {
             -1 -> "launcher.event.switch_ime"
             -3 -> "GLFW_MOUSE_BUTTON_LEFT"
             -4 -> "GLFW_MOUSE_BUTTON_RIGHT"
-            -5 -> "GLFW_MOUSE_BUTTON_MIDDLE"
-            -6 -> "launcher.event.scroll_up.single"
-            -7 -> "launcher.event.scroll_down.single"
-            -8 -> "launcher.event.switch_menu"
+            -6 -> "GLFW_MOUSE_BUTTON_MIDDLE"
+            -7 -> "launcher.event.scroll_up.single"
+            -8 -> "launcher.event.scroll_down.single"
+            -9 -> "launcher.event.switch_menu"
             else -> return null
         }
         return JSONObject().put("type", "launcher_event").put("key", launcher)
@@ -205,6 +224,27 @@ object PojavLayoutConverter {
     private fun translatable(text: String) = JSONObject().put("default", text).put("matchQueue", JSONArray())
 
     private fun newId(length: Int) = UUID.randomUUID().toString().replace("-", "").take(length)
+
+    private fun buildAndroidKeyNames(): Map<Int, String> {
+        val m = HashMap<Int, String>()
+        for (i in 0..25) m[29 + i] = "GLFW_KEY_${'A' + i}"
+        for (i in 0..9) m[7 + i] = "GLFW_KEY_$i"
+        m[62] = "GLFW_KEY_SPACE"; m[66] = "GLFW_KEY_ENTER"; m[67] = "GLFW_KEY_BACKSPACE"
+        m[112] = "GLFW_KEY_DELETE"; m[61] = "GLFW_KEY_TAB"; m[111] = "GLFW_KEY_ESCAPE"
+        m[59] = "GLFW_KEY_LEFT_SHIFT"; m[60] = "GLFW_KEY_RIGHT_SHIFT"
+        m[113] = "GLFW_KEY_LEFT_CONTROL"; m[114] = "GLFW_KEY_RIGHT_CONTROL"
+        m[57] = "GLFW_KEY_LEFT_ALT"; m[58] = "GLFW_KEY_RIGHT_ALT"
+        m[19] = "GLFW_KEY_UP"; m[20] = "GLFW_KEY_DOWN"; m[21] = "GLFW_KEY_LEFT"; m[22] = "GLFW_KEY_RIGHT"
+        for (n in 1..12) m[130 + n] = "GLFW_KEY_F$n"
+        m[68] = "GLFW_KEY_GRAVE_ACCENT"; m[69] = "GLFW_KEY_MINUS"; m[70] = "GLFW_KEY_EQUAL"
+        m[71] = "GLFW_KEY_LEFT_BRACKET"; m[72] = "GLFW_KEY_RIGHT_BRACKET"; m[73] = "GLFW_KEY_BACKSLASH"
+        m[74] = "GLFW_KEY_SEMICOLON"; m[75] = "GLFW_KEY_APOSTROPHE"; m[76] = "GLFW_KEY_SLASH"
+        m[55] = "GLFW_KEY_COMMA"; m[56] = "GLFW_KEY_PERIOD"
+        m[92] = "GLFW_KEY_PAGE_UP"; m[93] = "GLFW_KEY_PAGE_DOWN"; m[122] = "GLFW_KEY_HOME"
+        m[123] = "GLFW_KEY_END"; m[124] = "GLFW_KEY_INSERT"; m[115] = "GLFW_KEY_CAPS_LOCK"
+        for (n in 0..9) m[144 + n] = "GLFW_KEY_KP_$n"
+        return m
+    }
 
     private fun buildKeyNames(): Map<Int, String> {
         val m = HashMap<Int, String>()
@@ -288,13 +328,35 @@ object PojavLayoutConverter {
                     if (i < s.length && s[i] == ')') i++
                     v
                 }
-                else -> number()
+                else -> if (s[i].isLetter()) function() else number()
             }
+        }
+
+        /** px(x) and dp(x) convert units in Pojav; here everything is already dp, so they return x. */
+        private fun function(): Double {
+            while (i < s.length && (s[i].isLetter() || s[i] == '_')) i++
+            skip()
+            if (i < s.length && s[i] == '(') {
+                i++
+                val v = expression()
+                skip()
+                if (i < s.length && s[i] == ')') i++
+                return v
+            }
+            return 0.0
         }
 
         private fun number(): Double {
             val start = i
             while (i < s.length && (s[i].isDigit() || s[i] == '.')) i++
+            if (i > start && i < s.length && (s[i] == 'e' || s[i] == 'E')) {
+                var j = i + 1
+                if (j < s.length && (s[j] == '+' || s[j] == '-')) j++
+                if (j < s.length && s[j].isDigit()) {
+                    while (j < s.length && s[j].isDigit()) j++
+                    i = j
+                }
+            }
             if (i == start) { i++; return 0.0 }
             return s.substring(start, i).toDoubleOrNull() ?: 0.0
         }

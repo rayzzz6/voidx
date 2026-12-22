@@ -18,6 +18,16 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.game.servers.VoidXFeaturedServer
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.Button
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.Row
+import android.content.Context
+import android.content.ClipboardManager
+import android.content.ClipData
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -98,6 +108,9 @@ object HomeCards {
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
         add(unofficialCard())
+        if (LauncherSettings.voidxFeaturedServer.getValue()) {
+            add(featuredServerCard())
+        }
     }
 
     /**
@@ -140,7 +153,7 @@ object HomeCards {
             shape = MaterialTheme.shapes.extraLarge
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
@@ -151,6 +164,49 @@ object HomeCards {
                     text = stringResource(R.string.voidx_unofficial_body),
                     style = MaterialTheme.typography.labelSmall
                 )
+            }
+        }
+    }
+
+    /** VoidX: the community server, with a one-tap Copy IP button. */
+    private fun featuredServerCard() = SystemCard(id = "system_voidx_featured_server") {
+        val context = LocalContext.current
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(32.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.voidx_featured_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+                Text(
+                    text = VoidXFeaturedServer.NAME,
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = VoidXFeaturedServer.IP,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontFamily = FontFamily.Monospace
+                    )
+                    Button(
+                        onClick = {
+                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            clipboard.setPrimaryClip(ClipData.newPlainText("server", VoidXFeaturedServer.IP))
+                        },
+                        shape = CircleShape
+                    ) {
+                        Text(text = stringResource(R.string.voidx_featured_copy))
+                    }
+                }
             }
         }
     }
