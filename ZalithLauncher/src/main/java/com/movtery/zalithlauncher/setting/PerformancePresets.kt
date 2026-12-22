@@ -6,6 +6,8 @@
 package com.movtery.zalithlauncher.setting
 
 import android.content.Context
+import com.movtery.zalithlauncher.game.performance.OptionsTuner
+import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.setting.enums.ResolutionRule
 import com.movtery.zalithlauncher.utils.platform.getMaxMemoryForSettings
 
@@ -42,6 +44,7 @@ object PerformancePresets {
         RendererSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
         RendererSettings.resolutionRatio.save(preset.resolutionPercent)
         RendererSettings.sustainedPerformance.save(preset.sustainedPerformance)
+        VersionsManager.currentVersion.value?.let { OptionsTuner.apply(it.getGameDir(), preset) }
         return heap
     }
 }

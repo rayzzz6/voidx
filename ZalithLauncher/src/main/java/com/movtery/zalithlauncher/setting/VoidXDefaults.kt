@@ -30,21 +30,24 @@ object VoidXDefaults {
         }
     }
 
+    private const val LAYOUT_PACK_VERSION = "2"
+
     /**
-     * Installs the bundled Bedrock-style control layouts once, so they show up in the controls list.
+     * Installs the bundled Bedrock-style control layouts so they show up in the controls list.
+     * Reinstalled only when the bundled pack version changes.
      */
     fun installBedrockLayouts(context: Context) {
         runCatching {
             val dir = PathManager.DIR_CONTROL_LAYOUTS
             val marker = File(dir.parentFile ?: return, ".voidx_bedrock_layouts")
-            if (marker.exists()) return
+            if (marker.exists() && marker.readText().trim() == LAYOUT_PACK_VERSION) return
             dir.mkdirs()
-            listOf("bedrock_classic", "bedrock_buttons").forEach { name ->
+            listOf("bedrock_classic", "bedrock_buttons", "bedrock_dpad").forEach { name ->
                 context.assets.open("voidx/layouts/$name.json").use { input ->
                     File(dir, "voidx_$name.json").outputStream().use { output -> input.copyTo(output) }
                 }
             }
-            marker.writeText("1")
+            marker.writeText(LAYOUT_PACK_VERSION)
         }
     }
 }

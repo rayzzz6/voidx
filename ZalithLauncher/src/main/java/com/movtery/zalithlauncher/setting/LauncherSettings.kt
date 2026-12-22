@@ -69,6 +69,9 @@ object LauncherSettings : SettingsRegistry() {
      */
     val launcherFestivalEffects = boolSetting("launcherFestivalEffects", true)
 
+    /** VoidX: show the community server first in the in-game server list */
+    val voidxFeaturedServer = boolSetting("voidxFeaturedServer", true)
+
     /**
      * 启用页面切换动画
      */

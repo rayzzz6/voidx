@@ -270,6 +270,7 @@ class GameLauncher(
         val gameDirPath = version.getGameDir()
 
         disableSplash(gameDirPath)
+        com.movtery.zalithlauncher.game.servers.VoidXFeaturedServer.apply(gameDirPath)
 
         version.getVersionInfo()?.let { versionInfo ->
             if (
