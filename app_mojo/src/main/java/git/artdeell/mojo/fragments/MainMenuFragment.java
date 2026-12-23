@@ -78,6 +78,13 @@ public class MainMenuFragment extends Fragment {
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation());
         view.findViewById(R.id.mods_packs_button).setOnClickListener(v -> showModsAndPacksMenu());
+        // VoidX: alternate surface can turn the Vulkan picture sideways. Switch it off once.
+        android.content.SharedPreferences voidxPrefs =
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
+        if (!voidxPrefs.getBoolean("voidx_rotation_fix", false)) {
+            voidxPrefs.edit().putBoolean("alternate_surface", false)
+                    .putBoolean("voidx_rotation_fix", true).apply();
+        }
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
