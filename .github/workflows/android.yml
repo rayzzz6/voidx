@@ -31,7 +31,7 @@ jobs:
           mkdir -p app_mojo/src/main/jniLibs/arm64-v8a
           unzip -j -o official.apk \
             lib/arm64-v8a/libEGL_mesa.so lib/arm64-v8a/libgallium_dri.so lib/arm64-v8a/libvulkan_freedreno.so \
-            lib/arm64-v8a/libdrm.so lib/arm64-v8a/libshaderc.so lib/arm64-v8a/libspirv-cross-c-shared.so \
+            lib/arm64-v8a/libltw.so lib/arm64-v8a/libdrm.so lib/arm64-v8a/libshaderc.so lib/arm64-v8a/libspirv-cross-c-shared.so \
             -d app_mojo/src/main/jniLibs/arm64-v8a
           rm official.apk
 

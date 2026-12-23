@@ -170,6 +170,7 @@ android {
             pickFirst '**/libshaderc.so'
             pickFirst '**/libspirv-cross-c-shared.so'
             pickFirst '**/libdrm.so'
+            pickFirst '**/libltw.so'
             pickFirst '**/libEGL_mesa.so'
             pickFirst '**/libgallium_dri.so'
             pickFirst '**/libvulkan_freedreno.so'
