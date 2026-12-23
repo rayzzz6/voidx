@@ -77,7 +77,7 @@ public class MainMenuFragment extends Fragment {
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation());
-        view.findViewById(R.id.mods_packs_button).setOnClickListener(v -> showModsAndPacksMenu());
+        view.findViewById(R.id.mods_packs_button).setOnClickListener(v -> openContentBrowser());
         // VoidX: alternate surface can turn the Vulkan picture sideways. Switch it off once.
         android.content.SharedPreferences voidxPrefs =
                 androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
@@ -98,6 +98,19 @@ public class MainMenuFragment extends Fragment {
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+    }
+
+    private void openContentBrowser() {
+        Instance instance = Instances.loadSelectedInstance();
+        if (instance == null || instance.versionId == null) {
+            Toast.makeText(requireContext(), R.string.no_instance, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] parsed = PackActions.parseLoader(instance.versionId);
+        File gameDir = new File(instance.getGameDirectory(), "mods").getParentFile();
+        git.artdeell.mojo.voidx.ContentBrowser.show(requireActivity(),
+                parsed == null ? instance.versionId : parsed[1],
+                parsed == null ? "" : parsed[0], gameDir, this::showModsAndPacksMenu);
     }
 
     private void showModsAndPacksMenu() {

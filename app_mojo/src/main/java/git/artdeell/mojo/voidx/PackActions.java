@@ -174,7 +174,7 @@ public final class PackActions {
         while (!queue.isEmpty() && seen.size() < 20) {
             String[] item = queue.removeFirst();
             if (!seen.add(item[0])) continue;
-            JSONObject version = pickVersion(item[0], mc, isMod ? loader : "minecraft");
+            JSONObject version = pickVersion(item[0], mc, isMod ? loader : "shader".equals(type) ? "iris" : "minecraft");
             if (version == null) {
                 report.append(item[1]).append(": no build for ").append(mc).append('\n');
                 continue;
