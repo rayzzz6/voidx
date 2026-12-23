@@ -21,7 +21,7 @@
     <string name="alerttitle_installmod">Select a mod installer</string>
 
     <!-- Error messages -->
-    <string name="error_fatal">MJLauncher has unexpectedly crashed</string>
+    <string name="error_fatal">VoidX has unexpectedly crashed</string>
     <string name="error_no_version">No version!</string>
     <string name="error_show_more">Show more</string>
     <string name="error_show_less">Show less</string>
@@ -276,7 +276,7 @@
     <string name="preference_gyro_sample_rate_description">If you have performance issues with gyroscope controls, increase this.</string>
     <string name="microsoft_login_retry_later">Too many requests, please try again later.</string>
     <string name="microsoft_login_generic">Error: %s</string>
-    <string name="storage_required">MJLauncher requires external storage to be attached. Please reconnect it and restart the app.</string>
+    <string name="storage_required">VoidX requires external storage to be attached. Please reconnect it and restart the app.</string>
     <string name="mcl_setting_title_buttonallcaps">Only use capital letters in button labels</string>
     <string name="mcl_setting_subtitle_buttonallcaps">Disable this if you want to use lowercase letters in your controls.</string>
     <string name="create_instance">Create new instance</string>
@@ -381,7 +381,7 @@
     <string name="preference_category_miscellaneous">Miscellaneous settings</string>
     <string name="preference_category_video">Video settings</string>
     <string name="notification_permission_dialog_title">Permission request</string>
-    <string name="notification_permission_dialog_text">MJLauncher requires a permission to post notifications to prevent game/modpack downloads from stopping when you leave the app. Without this permission, Android may shut down your downloads when you put MJLauncher in background mode.</string>
+    <string name="notification_permission_dialog_text">VoidX requires a permission to post notifications to prevent game/modpack downloads from stopping when you leave the app. Without this permission, Android may shut down your downloads when you put VoidX in background mode.</string>
     <string name="notification_permission_toast">You can always change your mind later by going into Settings</string>
     <string name="preference_ask_for_notification_title">Allow notifications</string>
     <string name="preference_ask_for_notification_description">Click to re-request the notification permission, required for game/modpack background downloads to work properly.</string>
@@ -544,7 +544,7 @@
     <string name="pref_blocklist_disable_title">Disable server blocklist</string>
     <string name="pref_blocklist_disable_description">Prevent the MC server blocklist from loading. This allows you to play on blocked servers (like 6b6t.org)</string>
     <string name="driver_default_name">Built-in driver</string>
-    <string name="driver_default_extra_name">MJLauncher</string>
+    <string name="driver_default_extra_name">VoidX</string>
     <string name="driver_config_title">Installed Drivers</string>
     <string name="driver_config_pref_title">Vulkan Driver</string>
     <string name="driver_config_pref_subtitle">Manage installed AdrenoTools Vulkan drivers and install new</string>
@@ -566,4 +566,14 @@
     <string name="pref_clean_partfiles_subtitle">Clear partially downloaded game files. %.2f MB of space in use</string>
     <string name="clean_partfiles_wait">Clearing download cache…</string>
     <string name="warn_auth_type_missing">%s is not available, using local account</string>
+    <string name="voidx_mods_packs">Mods and packs</string>
+    <string name="voidx_mods_packs_title">Mods and packs</string>
+    <string name="voidx_add_mods">Add mods from files (.jar)</string>
+    <string name="voidx_add_resource_packs">Add resource packs (.zip)</string>
+    <string name="voidx_install_perf_pack">Install VoidX performance pack</string>
+    <string name="voidx_pack_needs_loader">The performance pack needs a Fabric or Quilt profile. Create one first.</string>
+    <string name="voidx_pack_running">Installing from Modrinth…</string>
+    <string name="voidx_pack_done">Performance pack</string>
+    <string name="voidx_files_added">Added %1$d file(s) to the selected profile.</string>
+    <string name="voidx_files_none">No matching files were added.</string>
 </resources>

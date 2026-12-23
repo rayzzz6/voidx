@@ -23,6 +23,18 @@ jobs:
           name: output-aar
           path: app_mojo/libs
 
+      - name: Add Mesa renderer libraries from the official MojoLauncher release
+        env:
+          MESA_RELEASE_TAG: justicia-h2
+        run: |
+          curl -fL --retry 3 -o official.apk "https://github.com/MojoLauncher/MojoLauncher/releases/download/${MESA_RELEASE_TAG}/MojoLauncher-release.apk"
+          mkdir -p app_mojo/src/main/jniLibs/arm64-v8a
+          unzip -j -o official.apk \
+            lib/arm64-v8a/libEGL_mesa.so lib/arm64-v8a/libgallium_dri.so lib/arm64-v8a/libvulkan_freedreno.so \
+            lib/arm64-v8a/libdrm.so lib/arm64-v8a/libshaderc.so lib/arm64-v8a/libspirv-cross-c-shared.so \
+            -d app_mojo/src/main/jniLibs/arm64-v8a
+          rm official.apk
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.5"
