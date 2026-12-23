@@ -140,6 +140,66 @@ public final class PackActions {
         return lines;
     }
 
+    /** Searches Modrinth. type is "mod" or "resourcepack". Returns {projectId, title} pairs. */
+    public static List<String[]> search(String query, String type, String mc, String loader) throws Exception {
+        JSONArray facets = new JSONArray();
+        facets.put(new JSONArray().put("project_type:" + type));
+        facets.put(new JSONArray().put("versions:" + mc));
+        if ("mod".equals(type)) {
+            JSONArray loaders = new JSONArray().put("categories:" + loader);
+            if ("quilt".equals(loader)) loaders.put("categories:fabric");
+            facets.put(loaders);
+        }
+        String body = getText(API + "/search?limit=30&query=" + enc(query) + "&facets=" + enc(facets.toString())
+                + "&index=" + (query.isEmpty() ? "downloads" : "relevance"));
+        List<String[]> results = new ArrayList<>();
+        if (body == null) return results;
+        JSONArray hits = new JSONObject(body).getJSONArray("hits");
+        for (int i = 0; i < hits.length(); i++) {
+            JSONObject hit = hits.getJSONObject(i);
+            results.add(new String[]{hit.getString("project_id"), hit.getString("title")});
+        }
+        return results;
+    }
+
+    /** Downloads one project. Mods also get their required dependencies. */
+    public static String installProject(String id, String title, String type, String mc, String loader,
+                                        File dir) throws Exception {
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Cannot create " + dir);
+        boolean isMod = "mod".equals(type);
+        ArrayDeque<String[]> queue = new ArrayDeque<>();
+        queue.add(new String[]{id, title});
+        Set<String> seen = new HashSet<>();
+        StringBuilder report = new StringBuilder();
+        while (!queue.isEmpty() && seen.size() < 20) {
+            String[] item = queue.removeFirst();
+            if (!seen.add(item[0])) continue;
+            JSONObject version = pickVersion(item[0], mc, isMod ? loader : "minecraft");
+            if (version == null) {
+                report.append(item[1]).append(": no build for ").append(mc).append('\n');
+                continue;
+            }
+            JSONObject file = primaryFile(version);
+            String name = new File(file.getString("filename")).getName();
+            if (isMod ? alreadyHasFile(dir, name) : new File(dir, name).exists()) {
+                report.append(name).append(": already installed\n");
+            } else {
+                download(file.getString("url"), new File(dir, name),
+                        file.getJSONObject("hashes").getString("sha1"));
+                report.append(name).append(": downloaded\n");
+            }
+            JSONArray deps = isMod ? version.optJSONArray("dependencies") : null;
+            if (deps == null) continue;
+            for (int i = 0; i < deps.length(); i++) {
+                JSONObject dep = deps.getJSONObject(i);
+                if ("required".equals(dep.optString("dependency_type")) && !dep.isNull("project_id")) {
+                    queue.addLast(new String[]{dep.getString("project_id"), title + " dependency"});
+                }
+            }
+        }
+        return report.toString();
+    }
+
     private static String normalize(String s) {
         StringBuilder sb = new StringBuilder();
         for (char c : s.toLowerCase(Locale.ROOT).toCharArray()) {

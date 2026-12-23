@@ -104,15 +104,89 @@ public class MainMenuFragment extends Fragment {
         String[] items = {
                 getString(R.string.voidx_add_mods),
                 getString(R.string.voidx_add_resource_packs),
-                getString(R.string.voidx_install_perf_pack)
+                getString(R.string.voidx_install_perf_pack),
+                "Download mods (Modrinth)",
+                "Download resource packs (Modrinth)"
         };
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.voidx_mods_packs_title)
                 .setItems(items, (dialog, which) -> {
                     if (which == 0) mModFilesLauncher.launch(new String[]{"*/*"});
                     else if (which == 1) mPackFilesLauncher.launch(new String[]{"*/*"});
-                    else installPerformancePack();
+                    else if (which == 2) installPerformancePack();
+                    else showSearch(which == 3 ? "mod" : "resourcepack");
                 })
+                .show();
+    }
+
+    private void showSearch(String type) {
+        Context context = requireContext();
+        Instance instance = Instances.loadSelectedInstance();
+        if (instance == null || instance.versionId == null) {
+            Toast.makeText(context, R.string.no_instance, Toast.LENGTH_LONG).show();
+            return;
+        }
+        boolean isMod = "mod".equals(type);
+        String[] parsed = PackActions.parseLoader(instance.versionId);
+        if (isMod && parsed == null) {
+            Toast.makeText(context, "Mod downloads need a Fabric or Quilt profile.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        String loader = parsed == null ? "" : parsed[0];
+        String mc = parsed == null ? instance.versionId : parsed[1];
+        File dir = new File(instance.getGameDirectory(), isMod ? "mods" : "resourcepacks");
+        android.widget.EditText input = new android.widget.EditText(context);
+        input.setSingleLine(true);
+        input.setHint("Name (leave empty for popular)");
+        new AlertDialog.Builder(context)
+                .setTitle((isMod ? "Search mods for " : "Search resource packs for ") + mc)
+                .setView(input)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton("Search", (d, w) ->
+                        runSearch(input.getText().toString().trim(), type, mc, loader, dir))
+                .show();
+    }
+
+    private void runSearch(String query, String type, String mc, String loader, File dir) {
+        Context app = requireContext().getApplicationContext();
+        Toast.makeText(app, "Searching Modrinth…", Toast.LENGTH_SHORT).show();
+        MojoApplication.sExecutorService.submit(() -> {
+            try {
+                List<String[]> results = PackActions.search(query, type, mc, loader);
+                Tools.MAIN_HANDLER.post(() -> showResults(results, type, mc, loader, dir));
+            } catch (Exception e) {
+                Tools.MAIN_HANDLER.post(() ->
+                        Toast.makeText(app, "Search failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+        });
+    }
+
+    private void showResults(List<String[]> results, String type, String mc, String loader, File dir) {
+        if (!isAdded()) return;
+        Context app = requireContext().getApplicationContext();
+        if (results.isEmpty()) {
+            Toast.makeText(app, "Nothing found for " + mc, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] titles = new String[results.size()];
+        for (int i = 0; i < titles.length; i++) titles[i] = results.get(i)[1];
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Tap to download")
+                .setItems(titles, (d, which) -> {
+                    String[] picked = results.get(which);
+                    Toast.makeText(app, "Downloading " + picked[1] + "…", Toast.LENGTH_SHORT).show();
+                    MojoApplication.sExecutorService.submit(() -> {
+                        String report;
+                        try {
+                            report = PackActions.installProject(picked[0], picked[1], type, mc, loader, dir);
+                        } catch (Exception e) {
+                            report = "Download failed: " + e.getMessage();
+                        }
+                        String text = report;
+                        Tools.MAIN_HANDLER.post(() -> Toast.makeText(app, text, Toast.LENGTH_LONG).show());
+                    });
+                })
+                .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
