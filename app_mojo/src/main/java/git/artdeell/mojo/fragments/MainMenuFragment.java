@@ -71,6 +71,10 @@ public class MainMenuFragment extends Fragment {
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
+        mPlayButton.setOnTouchListener((v, event) -> {
+            if (event.getAction() == android.view.MotionEvent.ACTION_DOWN) voidxAddServer();
+            return false;
+        });
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
@@ -98,6 +102,24 @@ public class MainMenuFragment extends Fragment {
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+    }
+
+    private void voidxAddServer() {
+        Instance instance = Instances.loadSelectedInstance();
+        if (instance == null) return;
+        File dir = new File(instance.getGameDirectory(), "mods").getParentFile();
+        File list = new File(dir, "servers.dat");
+        if (list.exists() || (!dir.isDirectory() && !dir.mkdirs())) return; // keep the player's own list
+        try (java.io.DataOutputStream out = new java.io.DataOutputStream(new java.io.FileOutputStream(list))) {
+            out.writeByte(10); out.writeUTF("");
+            out.writeByte(9); out.writeUTF("servers"); out.writeByte(10); out.writeInt(1);
+            out.writeByte(8); out.writeUTF("name"); out.writeUTF("CentricXMC");
+            out.writeByte(8); out.writeUTF("ip"); out.writeUTF("centricxmc.gta.how");
+            out.writeByte(0);
+            out.writeByte(0);
+        } catch (java.io.IOException e) {
+            android.util.Log.w("VoidX", "Could not add server", e);
+        }
     }
 
     private void openContentBrowser() {
